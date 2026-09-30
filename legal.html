@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style>
 <link rel="canonical" href="https://shopping.nghive.app/legal">
 <meta property="og:url" content="https://shopping.nghive.app/legal">
 <meta property="og:title" content="ShopPing — Privacy Policy &amp; Terms of Use">
@@ -6,6 +6,43 @@
 <meta property="og:site_name" content="NG Hive">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://shopping.nghive.app/legal">
+<link rel="alternate" hreflang="es" href="https://shopping.nghive.app/es/legal">
+<link rel="alternate" hreflang="de" href="https://shopping.nghive.app/de/legal">
+<link rel="alternate" hreflang="fr" href="https://shopping.nghive.app/fr/legal">
+<link rel="alternate" hreflang="ru" href="https://shopping.nghive.app/ru/legal">
+<link rel="alternate" hreflang="pt" href="https://shopping.nghive.app/pt/legal">
+<link rel="alternate" hreflang="x-default" href="https://shopping.nghive.app/legal">
+<style>
+  /* long words on narrow screens */
+  @media (max-width: 560px) { .part-divider .part-title { white-space: normal; font-size: 22px; } }
+  .part-title, h1, h2 { hyphens: auto; overflow-wrap: break-word; }
+  /* language picker */
+  .lang-pick { position: relative; flex: none; }
+  .lang-pick summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px;
+    font: 700 12px/1.2 inherit; letter-spacing: .06em; color: var(--ink);
+  }
+  .lang-pick summary::-webkit-details-marker { display: none; }
+  .lang-pick summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+  .lang-pick summary:hover, .lang-pick[open] summary { border-color: var(--accent); }
+  .lang-pick ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+    margin: 0; padding: 6px; list-style: none; min-width: 150px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+  }
+  .lang-pick li { margin: 0; }
+  .lang-pick a {
+    display: block; padding: 7px 12px; border-radius: calc(10px - 4px);
+    color: var(--ink); text-decoration: none; border: 0; font-weight: 500; font-size: 14.5px; letter-spacing: 0; text-transform: none;
+  }
+  .lang-pick a:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .lang-pick a[aria-current] { color: var(--accent); font-weight: 700; }
+</style>
+<script src="lang.js" defer></script>
 </head><body>
 <title>ShopPing — Privacy Policy &amp; Terms of Use</title>
 <style>
@@ -117,6 +154,7 @@
     text-decoration: none;
   }
   .brand svg { flex: none; }
+  .topbar-end { display: flex; align-items: center; gap: 14px; }
   .topbar-date {
     font-size: 12.5px;
     color: var(--ink-faint);
@@ -297,7 +335,20 @@
     </svg>
     ShopPing
   </a>
-  <span class="topbar-date">Effective September 29, 2026</span>
+  <div class="topbar-end">
+    <span class="topbar-date">Effective September 29, 2026</span>
+    <details class="lang-pick">
+      <summary aria-label="Language">EN</summary>
+      <ul>
+        <li><a href="legal" lang="en" hreflang="en" aria-current="page">English</a></li>
+        <li><a href="es/legal" lang="es" hreflang="es">Español</a></li>
+        <li><a href="de/legal" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="fr/legal" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="ru/legal" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a href="pt/legal" lang="pt" hreflang="pt">Português</a></li>
+      </ul>
+    </details>
+  </div>
 </div>
 
 <div class="wrap" id="top">

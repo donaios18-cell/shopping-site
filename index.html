@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-home>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -145,6 +145,8 @@
 
   .topnav a { text-decoration: none; }
   .topnav a:hover { color: var(--coral); }
+
+  .topbar-end { display: flex; align-items: center; gap: 10px; }
 
   .nav-cta {
     background: var(--ink);
@@ -762,6 +764,40 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ShopPing Nearby", "alternateName": "ShopPing", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "url": "https://shopping.nghive.app/", "downloadUrl": "https://apps.apple.com/us/app/shopping-nearby/id6802057059", "image": "https://nghive.app/assets/header.jpg", "description": "A shopping list that reminds you when you are near a store that still has items on the list.", "offers": {"@type": "Offer", "price": "2.99", "priceCurrency": "USD", "description": "14-day free trial, then a one-time purchase"}, "publisher": {"@type": "Organization", "name": "NG Hive", "url": "https://nghive.app/"}}</script>
+<link rel="alternate" hreflang="en" href="https://shopping.nghive.app/">
+<link rel="alternate" hreflang="es" href="https://shopping.nghive.app/es/">
+<link rel="alternate" hreflang="de" href="https://shopping.nghive.app/de/">
+<link rel="alternate" hreflang="fr" href="https://shopping.nghive.app/fr/">
+<link rel="alternate" hreflang="ru" href="https://shopping.nghive.app/ru/">
+<link rel="alternate" hreflang="pt" href="https://shopping.nghive.app/pt/">
+<link rel="alternate" hreflang="x-default" href="https://shopping.nghive.app/">
+<style>
+  /* language picker */
+  .lang-pick { position: relative; flex: none; }
+  .lang-pick summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border: 1px solid var(--sand); border-radius: 999px;
+    font: 700 12px/1.2 inherit; letter-spacing: .06em; color: var(--ink);
+  }
+  .lang-pick summary::-webkit-details-marker { display: none; }
+  .lang-pick summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+  .lang-pick summary:hover, .lang-pick[open] summary { border-color: var(--coral); }
+  .lang-pick ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+    margin: 0; padding: 6px; list-style: none; min-width: 150px;
+    background: var(--paper); border: 1px solid var(--sand); border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+  }
+  .lang-pick li { margin: 0; }
+  .lang-pick a {
+    display: block; padding: 7px 12px; border-radius: calc(12px - 4px);
+    color: var(--ink); text-decoration: none; border: 0; font-weight: 500; font-size: 14.5px; letter-spacing: 0; text-transform: none;
+  }
+  .lang-pick a:hover { background: color-mix(in srgb, var(--coral) 12%, transparent); }
+  .lang-pick a[aria-current] { color: var(--coral); font-weight: 700; }
+</style>
+<script src="lang.js" defer></script>
 </head>
 <body>
 
@@ -780,7 +816,20 @@
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
     </nav>
-    <a class="nav-cta" href="#download">Get the app</a>
+    <div class="topbar-end">
+      <details class="lang-pick">
+        <summary aria-label="Language">EN</summary>
+        <ul>
+          <li><a href="./" lang="en" hreflang="en" aria-current="page">English</a></li>
+          <li><a href="es/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="de/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="fr/" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="ru/" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="pt/" lang="pt" hreflang="pt">Português</a></li>
+        </ul>
+      </details>
+      <a class="nav-cta" href="#download">Get the app</a>
+    </div>
   </div>
 </header>
 

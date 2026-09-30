@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopPing</title>
+<meta name="description" content="ShopPing — una app de lista de compras que te avisa cuando estás cerca de una tienda con cosas pendientes en la lista. Gratis durante 14 días; después, $2.99 una sola vez, para siempre.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  :root {
+    --paper: #fcf9f6;
+    --paper-tint: #f7f0e9;
+    --ink: #271a13;
+    --ink-soft: #6b584c;
+    --coral: #ea580c;
+    --coral-strong: #c2410c;
+    --coral-tint: #fdba74;
+    --coral-wash: #fff1e4;
+    --blue: #2563eb;
+    --blue-tint: #dbeafe;
+    --sand: #e7dacd;
+    --sand-strong: #d8c6b3;
+    --green: #16a34a;
+    --shadow: rgba(39, 26, 19, 0.10);
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #1c130e;
+      --paper-tint: #241a13;
+      --ink: #f4ece3;
+      --ink-soft: #c3ab98;
+      --coral: #fb923c;
+      --coral-strong: #fdba74;
+      --coral-tint: #c2410c;
+      --coral-wash: #2e1c10;
+      --blue: #7fa8ff;
+      --blue-tint: #16233d;
+      --sand: #3a2c21;
+      --sand-strong: #4a392c;
+      --green: #4ade80;
+      --shadow: rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #1c130e;
+    --paper-tint: #241a13;
+    --ink: #f4ece3;
+    --ink-soft: #c3ab98;
+    --coral: #fb923c;
+    --coral-strong: #fdba74;
+    --coral-tint: #c2410c;
+    --coral-wash: #2e1c10;
+    --blue: #7fa8ff;
+    --blue-tint: #16233d;
+    --sand: #3a2c21;
+    --sand-strong: #4a392c;
+    --green: #4ade80;
+    --shadow: rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--paper); }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Karla", ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  h1, h2, h3 {
+    font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    text-wrap: balance;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  a { color: inherit; }
+
+  section { position: relative; }
+
+  /* ---------- top bar ---------- */
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+  }
+
+  .logo-mark {
+    width: 26px;
+    height: 26px;
+    flex: none;
+  }
+
+  .topnav {
+    display: flex;
+    gap: 28px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .topnav a { text-decoration: none; }
+  .topnav a:hover { color: var(--coral); }
+
+  .topbar-end { display: flex; align-items: center; gap: 10px; }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    .topnav { display: none; }
+  }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    padding: 72px 0 88px;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero { padding: 44px 0 56px; }
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--coral-strong);
+    margin-bottom: 18px;
+  }
+
+  .kicker::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 5.4vw, 58px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--coral);
+  }
+
+  .hero-sub {
+    margin: 22px 0 0;
+    max-width: 46ch;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .hero-trust svg { flex: none; }
+
+  /* ---------- radar / phone scene ---------- */
+
+  .scene {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-width: 440px;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid var(--coral-tint);
+    opacity: 0.55;
+  }
+  .ring.r1 { width: 40%; height: 40%; }
+  .ring.r2 { width: 66%; height: 66%; }
+  .ring.r3 { width: 92%; height: 92%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ring.pulse {
+      animation: pulse-out 2.6s cubic-bezier(.2,.7,.3,1) 0.4s 1 both;
+    }
+    @keyframes pulse-out {
+      0%   { transform: scale(0.55); opacity: 0; }
+      18%  { opacity: 0.7; }
+      100% { transform: scale(1); opacity: 0.55; }
+    }
+  }
+
+  .store-dot {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1.5px solid var(--sand-strong);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    box-shadow: 0 6px 16px var(--shadow);
+  }
+  .store-dot.d1 { top: 6%; left: 14%; }
+  .store-dot.d2 { bottom: 10%; left: 4%; }
+  .store-dot.d3 { top: 2%; right: 10%; }
+  .store-dot.d4 { bottom: 2%; right: 16%; }
+
+  .pin {
+    position: relative;
+    z-index: 2;
+    width: 74px;
+    height: 74px;
+    filter: drop-shadow(0 10px 18px var(--shadow));
+  }
+
+  .phone {
+    position: absolute;
+    z-index: 3;
+    right: -6%;
+    bottom: -6%;
+    width: 168px;
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 8px;
+    box-shadow: 0 22px 40px var(--shadow);
+  }
+
+  .phone-screen {
+    background: var(--paper);
+    border-radius: 17px;
+    overflow: hidden;
+    padding-top: 14px;
+  }
+
+  .phone-notch {
+    width: 46px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--sand-strong);
+    margin: 0 auto 10px;
+  }
+
+  .phone-card {
+    margin: 0 10px 10px;
+    background: var(--paper-tint);
+    border: 1px solid var(--sand);
+    border-radius: 12px;
+    padding: 9px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .phone-card .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--coral); margin-top: 5px; flex: none;
+  }
+
+  .phone-card b { font-size: 10.5px; display: block; }
+  .phone-card span { font-size: 9px; color: var(--ink-soft); display: block; margin-top: 2px; line-height: 1.35; }
+
+  .phone-list-row {
+    margin: 0 10px 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 9.5px;
+    color: var(--ink-soft);
+  }
+  .phone-list-row .box {
+    width: 11px; height: 11px; border-radius: 5px;
+    border: 1.4px solid var(--sand-strong); flex: none;
+  }
+  .phone-list-row.done .box { background: transparent; border: none; color: var(--green); font-weight: 700; width: auto; }
+  .phone-list-row.done span { text-decoration: line-through; opacity: 0.6; }
+
+  /* ---------- sections shared ---------- */
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--coral-strong);
+    margin: 0 0 12px;
+  }
+
+  .section-head {
+    max-width: 56ch;
+    margin-bottom: 44px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(28px, 3.6vw, 38px);
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+
+  .section-head p {
+    margin: 16px 0 0;
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+
+  /* ---------- how it works ---------- */
+
+  .steps {
+    padding: 84px 0;
+    background: var(--paper-tint);
+    border-top: 1px solid var(--sand);
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .step-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    counter-reset: step;
+  }
+
+  @media (max-width: 900px) {
+    .step-list { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  }
+  @media (max-width: 560px) {
+    .step-list { grid-template-columns: 1fr; }
+  }
+
+  .step {
+    position: relative;
+    padding: 0 22px 0 0;
+    counter-increment: step;
+  }
+
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 21px;
+    right: 0;
+    width: 22px;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--coral-tint) 0 6px, transparent 6px 10px);
+  }
+  @media (max-width: 900px) {
+    .step:not(:last-child)::after { display: none; }
+  }
+
+  .step-num {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--coral);
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid var(--coral-tint);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+  }
+  .step-num::before { content: counter(step); }
+
+  .step h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 30ch;
+  }
+
+  /* The practical small print under the steps — the questions testers
+     actually asked, answered before anyone has to ask them. */
+  .good-to-know {
+    margin-top: 56px;
+    padding: 26px 28px;
+    border: 1px solid var(--sand);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+  }
+  .good-to-know h3 {
+    font-size: 16px;
+    margin: 0 0 12px;
+  }
+  .good-to-know ul {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+  .good-to-know li {
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .good-to-know b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- features ---------- */
+
+  .features { padding: 88px 0; }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--sand);
+    border: 1px solid var(--sand);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  @media (max-width: 860px) {
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    /* Nine cards over two columns leaves one on its own — let it take the
+       whole row rather than sit beside an empty cell. */
+    .feature:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+
+  .feature {
+    background: var(--paper);
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--coral-wash);
+    display: grid;
+    place-items: center;
+  }
+  .feature-icon svg { width: 21px; height: 21px; }
+
+  .feature h3 { font-size: 16.5px; }
+  .feature p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+  /* ---------- privacy ---------- */
+
+  .privacy {
+    padding: 84px 0;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .privacy { background: var(--paper-tint); }
+  }
+  :root[data-theme="dark"] .privacy { background: var(--paper-tint); }
+
+  .privacy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  @media (max-width: 800px) {
+    .privacy-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  .privacy h2 {
+    color: var(--paper);
+    font-size: clamp(26px, 3.4vw, 34px);
+    letter-spacing: -0.015em;
+    line-height: 1.14;
+  }
+  :root[data-theme="dark"] .privacy h2 { color: var(--ink); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .privacy h2 { color: var(--ink); }
+  }
+
+  .privacy p.lead {
+    color: color-mix(in srgb, var(--paper) 72%, transparent);
+    font-size: 17px;
+    margin: 16px 0 0;
+  }
+  :root[data-theme="dark"] .privacy p.lead { color: var(--ink-soft); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .privacy p.lead { color: var(--ink-soft); }
+  }
+
+  .privacy-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 16px; }
+  .privacy-list li {
+    display: flex; gap: 12px; align-items: flex-start;
+    color: color-mix(in srgb, var(--paper) 86%, transparent);
+    font-size: 15px;
+  }
+  :root[data-theme="dark"] .privacy-list li { color: var(--ink); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .privacy-list li { color: var(--ink); }
+  }
+  .privacy-list svg { flex: none; margin-top: 2px; }
+
+  .privacy-panel {
+    background: color-mix(in srgb, var(--paper) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--paper) 18%, transparent);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+  }
+  :root[data-theme="dark"] .privacy-panel {
+    background: var(--paper);
+    border-color: var(--sand);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .privacy-panel {
+      background: var(--paper);
+      border-color: var(--sand);
+    }
+  }
+
+  .privacy-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 13px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--paper) 16%, transparent);
+    color: var(--paper);
+  }
+  :root[data-theme="dark"] .privacy-row { color: var(--ink); border-color: var(--sand); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .privacy-row { color: var(--ink); border-color: var(--sand); }
+  }
+  .privacy-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .privacy-row:first-child { padding-top: 0; }
+  .privacy-row .label { font-size: 14px; color: color-mix(in srgb, var(--paper) 68%, transparent); }
+  :root[data-theme="dark"] .privacy-row .label { color: var(--ink-soft); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .privacy-row .label { color: var(--ink-soft); }
+  }
+  .privacy-row .val { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 14px; color: var(--coral); }
+
+  /* ---------- pricing ---------- */
+
+  .pricing { padding: 92px 0; }
+
+  .price-card {
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+    background: var(--coral-wash);
+    border: 1px solid var(--coral-tint);
+    border-radius: var(--radius-lg);
+    padding: 52px 40px;
+  }
+
+  .price-days {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    background: var(--paper);
+    border: 1px solid var(--sand);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+  }
+  .price-days .mono { color: var(--coral-strong); font-size: 15px; }
+
+  .price-amount {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    font-size: clamp(56px, 9vw, 84px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .price-amount sup { font-size: 0.34em; top: -0.6em; }
+  .price-amount .cents { font-size: 0.5em; }
+  .price-amount .then { font-family: "Karla", sans-serif; font-weight: 600; font-size: 0.24em; color: var(--ink-soft); display: block; margin-top: 10px; letter-spacing: 0; }
+
+  .price-note {
+    margin: 22px auto 0;
+    max-width: 40ch;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+  }
+
+  .price-tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .price-tag {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--sand);
+    color: var(--ink-soft);
+  }
+
+  /* ---------- download ---------- */
+
+  .download {
+    padding: 90px 0 100px;
+    text-align: center;
+  }
+
+  .download h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    letter-spacing: -0.02em;
+  }
+
+  .download p {
+    color: var(--ink-soft);
+    max-width: 42ch;
+    margin: 16px auto 0;
+    font-size: 16.5px;
+  }
+
+  .store-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+
+  .store-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 14px;
+    min-width: 200px;
+    text-align: left;
+  }
+  .store-btn svg { flex: none; }
+  .store-btn .kv { display: flex; flex-direction: column; }
+  .store-btn .kv .small { font-size: 10.5px; opacity: 0.75; }
+  .store-btn .kv .big { font-size: 16.5px; font-weight: 700; font-family: "Bricolage Grotesque", sans-serif; }
+
+  .store-btn.disabled {
+    background: transparent;
+    border: 1.5px dashed var(--sand-strong);
+    color: var(--ink-soft);
+    cursor: default;
+  }
+  .store-btn.disabled svg { opacity: 0.5; }
+
+  .hero-stores {
+    justify-content: flex-start;
+    margin-top: 30px;
+  }
+
+  .hero-stores + .hero-trust { margin-top: 22px; }
+
+  .download-note {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  footer {
+    border-top: 1px solid var(--sand);
+    padding: 26px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+
+  .footer-legal a { color: inherit; text-decoration: none; }
+  .footer-legal a:hover { color: var(--coral); }
+</style>
+
+<link rel="canonical" href="https://shopping.nghive.app/es/">
+<meta property="og:url" content="https://shopping.nghive.app/es/">
+<meta property="og:title" content="ShopPing">
+<meta property="og:description" content="ShopPing — una app de lista de compras que te avisa cuando estás cerca de una tienda con cosas pendientes en la lista. Gratis durante 14 días; después, $2.99 una sola vez, para siempre.">
+<meta property="og:image" content="https://nghive.app/assets/header.jpg">
+<meta property="og:site_name" content="NG Hive">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ShopPing Nearby", "alternateName": "ShopPing", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "url": "https://shopping.nghive.app/", "downloadUrl": "https://apps.apple.com/us/app/shopping-nearby/id6802057059", "image": "https://nghive.app/assets/header.jpg", "description": "Una lista de compras que te avisa cuando estás cerca de una tienda que todavía tiene artículos en la lista.", "offers": {"@type": "Offer", "price": "2.99", "priceCurrency": "USD", "description": "Prueba gratuita de 14 días y después un pago único"}, "publisher": {"@type": "Organization", "name": "NG Hive", "url": "https://nghive.app/"}}</script>
+<link rel="alternate" hreflang="en" href="https://shopping.nghive.app/">
+<link rel="alternate" hreflang="es" href="https://shopping.nghive.app/es/">
+<link rel="alternate" hreflang="de" href="https://shopping.nghive.app/de/">
+<link rel="alternate" hreflang="fr" href="https://shopping.nghive.app/fr/">
+<link rel="alternate" hreflang="ru" href="https://shopping.nghive.app/ru/">
+<link rel="alternate" hreflang="pt" href="https://shopping.nghive.app/pt/">
+<link rel="alternate" hreflang="x-default" href="https://shopping.nghive.app/">
+<style>
+  /* language picker */
+  .lang-pick { position: relative; flex: none; }
+  .lang-pick summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border: 1px solid var(--sand); border-radius: 999px;
+    font: 700 12px/1.2 inherit; letter-spacing: .06em; color: var(--ink);
+  }
+  .lang-pick summary::-webkit-details-marker { display: none; }
+  .lang-pick summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+  .lang-pick summary:hover, .lang-pick[open] summary { border-color: var(--coral); }
+  .lang-pick ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+    margin: 0; padding: 6px; list-style: none; min-width: 150px;
+    background: var(--paper); border: 1px solid var(--sand); border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+  }
+  .lang-pick li { margin: 0; }
+  .lang-pick a {
+    display: block; padding: 7px 12px; border-radius: calc(12px - 4px);
+    color: var(--ink); text-decoration: none; border: 0; font-weight: 500; font-size: 14.5px; letter-spacing: 0; text-transform: none;
+  }
+  .lang-pick a:hover { background: color-mix(in srgb, var(--coral) 12%, transparent); }
+  .lang-pick a[aria-current] { color: var(--coral); font-weight: 700; }
+</style>
+<script src="../lang.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="15" fill="var(--coral)"/>
+        <path d="M16 6c-4.1 0-7.4 3.3-7.4 7.4 0 5.6 7.4 12.6 7.4 12.6s7.4-7 7.4-12.6C23.4 9.3 20.1 6 16 6z" fill="var(--paper)"/>
+        <circle cx="16" cy="13.4" r="3.1" fill="var(--coral)"/>
+      </svg>
+      ShopPing
+    </div>
+    <nav class="topnav">
+      <a href="#how">Cómo funciona</a>
+      <a href="#features">Funciones</a>
+      <a href="#pricing">Precio</a>
+    </nav>
+    <div class="topbar-end">
+      <details class="lang-pick">
+        <summary aria-label="Idioma">ES</summary>
+        <ul>
+          <li><a href="../" lang="en" hreflang="en">English</a></li>
+          <li><a href="./" lang="es" hreflang="es" aria-current="page">Español</a></li>
+          <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="../pt/" lang="pt" hreflang="pt">Português</a></li>
+        </ul>
+      </details>
+      <a class="nav-cta" href="#download">Descargar la app</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Una lista de compras que sabe dónde estás</p>
+      <h1><em>Ya</em> estabas ahí.</h1>
+      <p class="hero-sub">
+        Y aun así se te olvidó la leche. ShopPing te avisa en el teléfono en cuanto
+        estás cerca de una tienda con algo en tu lista — para que «justo ahí» por fin
+        signifique «ya lo tengo», y no un mensaje a ti mismo veinte minutos tarde.
+      </p>
+      <div class="store-buttons hero-stores">
+        <a class="store-btn" href="https://apps.apple.com/app/id6802057059" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.463 2.096-1.184 2.883-.796.83-2.083 1.474-3.13 1.474-.11-1.11.464-2.223 1.183-2.94.796-.83 2.148-1.443 3.131-1.417zM20.62 17.104c-.472 1.09-.694 1.577-1.297 2.548-.842 1.35-2.03 3.036-3.501 3.05-1.303.014-1.64-.85-3.41-.84-1.77.01-2.14.855-3.443.841-1.472-.014-2.596-1.53-3.438-2.878-2.36-3.78-2.607-8.22-1.15-10.582.958-1.535 2.518-2.432 3.987-2.432 1.494 0 2.435.85 3.673.85 1.203 0 1.933-.85 3.674-.85 1.32 0 2.717.72 3.717 1.964-3.27 1.79-2.74 6.463.188 8.329z"/></svg>
+          <span class="kv"><span class="small">Descárgalo en el</span><span class="big">App Store</span></span>
+        </a>
+        <!-- Google Play: no link yet — swap this span for a link once the app is live -->
+        <span class="store-btn disabled" aria-disabled="true" title="Próximamente">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.6c-.4.4-.6.9-.6 1.5v15.8c0 .6.2 1.1.6 1.5l.2.1L13 12.4v-.2L3.8 2.5l-.2.1zM16 15.3l-3-3v-.2l3-3 3.5 2c1 .6 1 1.6 0 2.2l-3.5 2zM4.4 21.5 13.7 13l2.3 2.3-10.8 6c-.3.2-.7.3-1 .2l.2 0zM13.7 11l-9.3-9.4c.3-.1.6 0 .9.2L16 8l-2.3 3z"/></svg>
+          <span class="kv"><span class="small">Próximamente en</span><span class="big">Google Play</span></span>
+        </span>
+      </div>
+      <div class="hero-trust">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5 2.5 3.6v3.8c0 3.6 2.3 6.6 5.5 7.6 3.2-1 5.5-4 5.5-7.6V3.6L8 1.5z" stroke="var(--coral)" stroke-width="1.3"/></svg>
+        Sin cuenta. Sin anuncios. Tu lista nunca sale de tu teléfono.
+      </div>
+    </div>
+    <div class="scene">
+      <div class="ring r3 pulse"></div>
+      <div class="ring r2"></div>
+      <div class="ring r1"></div>
+      <div class="store-dot d1">🛒</div>
+      <div class="store-dot d2">🎯</div>
+      <div class="store-dot d3">💊</div>
+      <div class="store-dot d4">📦</div>
+      <svg class="pin" viewBox="0 0 74 74" fill="none">
+        <circle cx="37" cy="37" r="37" fill="var(--coral)"/>
+        <path d="M37 16c-8.3 0-15 6.7-15 15 0 11.3 15 25 15 25s15-13.7 15-25c0-8.3-6.7-15-15-15z" fill="var(--paper)"/>
+        <path d="M30 30.5h14l-1.6 9.2a1.8 1.8 0 0 1-1.8 1.5h-7.2a1.8 1.8 0 0 1-1.8-1.5L30 30.5z" stroke="var(--coral)" stroke-width="1.6" fill="none"/>
+        <path d="M31 30.5v-1.8a3.6 3.6 0 0 1 7.2 0v1.8" stroke="var(--coral)" stroke-width="1.6"/>
+      </svg>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="phone-card">
+            <span class="dot"></span>
+            <div>
+              <b>Estás cerca de Walmart</b>
+              <span>Tienes 3 artículos en tu lista. ¿Te animas a pasar?</span>
+            </div>
+          </div>
+          <div class="phone-list-row"><span class="box"></span><span>Papel de cocina</span></div>
+          <div class="phone-list-row"><span class="box"></span><span>Aceite de oliva</span></div>
+          <div class="phone-list-row done"><span>✓</span><span>Filtros de café</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>Cuatro pasos, y después funciona sola en segundo plano.</h2>
+    </div>
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num"></div>
+        <h3>Permite la ubicación</h3>
+        <p>ShopPing encuentra las tiendas reales que tienes cerca — las grandes cadenas de tu zona y cualquier otro sitio donde compres.</p>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <h3>Elige tus tiendas</h3>
+        <p>Quédate con las que de verdad visitas y crea una lista para cada una — nombre, foto, incluso un enlace.</p>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <h3>Define la distancia</h3>
+        <p>Un radio predeterminado para todo, o ajústalo tienda por tienda — en kilómetros o en millas, lo que se use en tu parte del mundo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <h3>Pasa cerca</h3>
+        <p>Tu teléfono te avisa justo ahí — con exactamente lo que falta en la lista de esa tienda.</p>
+      </div>
+    </div>
+
+    <div class="good-to-know">
+      <h3>Conviene saber</h3>
+      <ul>
+        <li><b>La búsqueda cercana muestra unas pocas, no todas las sucursales.</b> «Buscar tiendas cercanas» muestra hasta las 5 más cercanas en un radio de 80 km (50 millas), y las alertas de «Cualquier ubicación» cubren hasta las 8 más cercanas. En una ciudad con setenta Walgreens verás solo las pocas que tienes más a mano.</li>
+        <li><b>¿Tu tienda está más lejos, o la cadena no aparece?</b> Añádela con «+ Mi propia tienda» y coloca tú mismo el marcador en el mapa — tendrá su propia lista y sus alertas, como cualquier otra tienda.</li>
+        <li><b>La búsqueda por nombre mira alrededor del marcador.</b> Al añadir tu propia tienda, primero mueve el marcador a la zona correcta y luego busca — si no, buscará cerca de donde esté el marcador en ese momento.</li>
+        <li><b>¿Quieres ver una alerta sin ir a ningún sitio?</b> Si ya estás dentro del radio de una de tus tiendas, Ajustes → «Comprobar ahora» te envía una en siete segundos. Bloquea el teléfono antes de que llegue — así es como llega en la vida real: en la pantalla bloqueada y en tu Apple Watch, si llevas uno.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Por dentro</p>
+      <h2>Los pequeños ajustes que la hacen útil de verdad.</h2>
+      <p>Cualquier app de listas tiene un botón para añadir artículos. Esto es lo que ShopPing añade cuando ya llevas una semana usándola.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--coral)" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="var(--coral)" stroke-width="1.6"/></svg></div>
+        <h3>Distancia por tienda</h3>
+        <p>El supermercado puede avisarte a medio kilómetro; la farmacia de la que solo te acuerdas en la puerta, a 15 metros.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="var(--coral)" stroke-width="1.6"/><circle cx="12" cy="12" r="9" stroke="var(--coral)" stroke-width="1.6"/></svg></div>
+        <h3>Modo «cualquier sucursal»</h3>
+        <p>Activa «Cualquier ubicación» para una cadena y la alerta salta cerca de cualquier sucursal por la que pases — no solo de la que elegiste al principio.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 9v11h16V9l-8-6z" stroke="var(--coral)" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21v-6h4" stroke="var(--coral)" stroke-width="1.6"/></svg></div>
+        <h3>Tiendas que no son de cadena</h3>
+        <p>Pon un marcador para la tienda de la esquina o el puesto del mercado — tendrá su propia lista y sus alertas, igual que las grandes marcas.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><text x="4" y="17" font-family="JetBrains Mono" font-size="14" font-weight="700" fill="var(--coral)">Aa</text></svg></div>
+        <h3>Tamaño del texto, a tu gusto</h3>
+        <p>Cuatro niveles por encima del predeterminado y un toque para volver — sin rebuscar en los ajustes del sistema.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="7" r="1.4" fill="var(--coral)"/><circle cx="9" cy="12" r="1.4" fill="var(--coral)"/><circle cx="9" cy="17" r="1.4" fill="var(--coral)"/><circle cx="15" cy="7" r="1.4" fill="var(--coral)"/><circle cx="15" cy="12" r="1.4" fill="var(--coral)"/><circle cx="15" cy="17" r="1.4" fill="var(--coral)"/></svg></div>
+        <h3>Ordena, o simplemente arrastra</h3>
+        <p>A-Z, primero las que tienen más artículos, o arrastra tiendas y artículos al orden en que compras de verdad.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Lo tachado se aparta</h3>
+        <p>Marca algo como comprado y baja a su propia sección «Ya comprado», en vez de estorbar entre lo que falta.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M14 6l6 6-6 6" stroke="var(--coral)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Envía una lista a alguien</h3>
+        <p>Encárgale la compra a quien vaya a pasar por la tienda. Le llega como un mensaje; lo que ya tenía en su lista se queda tal cual — y lo que había tachado vuelve, porque si se lo enviaste otra vez, es que hace falta otra vez.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z" stroke="var(--coral)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.2" stroke="var(--coral)" stroke-width="1.6"/></svg></div>
+        <h3>Cadenas locales, estés donde estés</h3>
+        <p>Listas de tiendas ya preparadas para EE. UU., Rusia, Francia, Alemania, España y Portugal, elegidas según dónde está de verdad tu teléfono — no según el país de tu Apple ID. Si llegas a otro país, lo vuelve a comprobar sola.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--coral)" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" stroke="var(--coral)" stroke-width="1.6"/></svg></div>
+        <h3>Seis idiomas, millas o km</h3>
+        <p>Inglés, ruso, francés, alemán, español y portugués — sigue el idioma de tu teléfono, o puedes elegir uno tú. Las distancias se muestran en la unidad que usa tu idioma.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h3l2-2h6l2 2h3v11H4V8z" stroke="var(--coral)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" stroke="var(--coral)" stroke-width="1.6"/></svg></div>
+        <h3>Foto o enlace por artículo</h3>
+        <p>Fotografía justo el producto que quieres, o pega un enlace — muy útil para todo lo que es fácil de confundir en el pasillo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy">
+  <div class="wrap privacy-grid">
+    <div>
+      <p class="eyebrow">Sin cuentas, sin servidor</p>
+      <h2>Nada de tu lista sale de tu teléfono.</h2>
+      <p class="lead">
+        ShopPing se hizo a propósito para que tus datos no estén en ningún servidor. No hay
+        que registrarse, no hay nada que sincronizar, y no hay datos de tus listas guardados
+        en ningún servidor desde el que puedan filtrarse.
+      </p>
+      <ul class="privacy-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9.5 7.5 13 14 5" stroke="var(--coral)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Tu lista se guarda solo en tu dispositivo — no en una cuenta, no en la nube.
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9.5 7.5 13 14 5" stroke="var(--coral)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Las alertas se calculan en tu teléfono — para activarlas no se envía tu ubicación a ningún sitio. (Para encontrar la dirección de una tienda sí se usa Apple Maps; mira abajo.)
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9.5 7.5 13 14 5" stroke="var(--coral)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Sin redes publicitarias, sin paneles de analítica, nada que vender.
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9.5 7.5 13 14 5" stroke="var(--coral)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Una lista solo sale de tu teléfono si la envías tú — y viaja dentro del enlace, no a través de nosotros.
+        </li>
+      </ul>
+    </div>
+    <div class="privacy-panel">
+      <div class="privacy-row"><span class="label">Cuenta necesaria</span><span class="val">NINGUNA</span></div>
+      <div class="privacy-row"><span class="label">Dónde está tu lista</span><span class="val mono">en el dispositivo</span></div>
+      <div class="privacy-row"><span class="label">Ubicación enviada a un servidor</span><span class="val mono">solo a Apple Maps, para buscar</span></div>
+      <div class="privacy-row"><span class="label">Anuncios</span><span class="val mono">0</span></div>
+      <div class="privacy-row"><span class="label">Búsqueda de tiendas</span><span class="val mono">Apple Maps</span></div>
+      <div class="privacy-row"><span class="label">Compartir una lista</span><span class="val mono">solo cuando la envías</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center;">
+      <p class="eyebrow" style="text-align:center;">Precio</p>
+      <h2>Un solo precio. Y no es mensual.</h2>
+    </div>
+    <div class="price-card">
+      <div class="price-days">Gratis durante <span class="mono">14</span> días</div>
+      <div class="price-amount">
+        <sup>$</sup>2<span class="cents">.99</span><span class="then">después — una vez, para siempre</span>
+      </div>
+      <p class="price-note">
+        Sin suscripción, sin renovación automática, nada que tengas que acordarte de cancelar.
+        Pagas una vez y conservas todas las funciones mientras tengas la app. Fuera de EE. UU.,
+        el App Store cobra el equivalente en tu moneda.
+      </p>
+      <div class="price-tags">
+        <span class="price-tag">Sin suscripción</span>
+        <span class="price-tag">Sin cargos recurrentes</span>
+        <span class="price-tag">Pago único</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="wrap">
+    <h2>No vuelvas a salir de la tienda sin lo que ibas a comprar.</h2>
+    <p>Pruébala gratis dos semanas — crea tu primera lista en menos de un minuto.</p>
+    <div class="store-buttons">
+      <a class="store-btn" href="https://apps.apple.com/app/id6802057059" target="_blank" rel="noopener">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--paper)"><path d="M16.365 1.43c0 1.14-.463 2.096-1.184 2.883-.796.83-2.083 1.474-3.13 1.474-.11-1.11.464-2.223 1.183-2.94.796-.83 2.148-1.443 3.131-1.417zM20.62 17.104c-.472 1.09-.694 1.577-1.297 2.548-.842 1.35-2.03 3.036-3.501 3.05-1.303.014-1.64-.85-3.41-.84-1.77.01-2.14.855-3.443.841-1.472-.014-2.596-1.53-3.438-2.878-2.36-3.78-2.607-8.22-1.15-10.582.958-1.535 2.518-2.432 3.987-2.432 1.494 0 2.435.85 3.673.85 1.203 0 1.933-.85 3.674-.85 1.32 0 2.717.72 3.717 1.964-3.27 1.79-2.74 6.463.188 8.329z"/></svg>
+        <span class="kv"><span class="small">Descárgalo en el</span><span class="big">App Store</span></span>
+      </a>
+      <span class="store-btn disabled" aria-disabled="true" title="Próximamente">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--ink-soft)"><path d="M3.6 2.6c-.4.4-.6.9-.6 1.5v15.8c0 .6.2 1.1.6 1.5l.2.1L13 12.4v-.2L3.8 2.5l-.2.1zM16 15.3l-3-3v-.2l3-3 3.5 2c1 .6 1 1.6 0 2.2l-3.5 2zM4.4 21.5 13.7 13l2.3 2.3-10.8 6c-.3.2-.7.3-1 .2l.2 0zM13.7 11l-9.3-9.4c.3-.1.6 0 .9.2L16 8l-2.3 3z"/></svg>
+        <span class="kv"><span class="small">Próximamente en</span><span class="big">Google Play</span></span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>ShopPing — una lista de compras que presta atención a dónde estás.</span>
+  <span class="footer-legal">
+    <a href="legal#privacy">Política de privacidad</a>
+    ·
+    <a href="legal#terms">Términos de uso</a>
+  </span>
+  <span class="footer-legal">Hecha para iOS y Android · una app de <a href="https://nghive.app/" target="_blank" rel="noopener">NG Hive &#8599;</a></span>
+</footer>
+
+</body>
+</html>

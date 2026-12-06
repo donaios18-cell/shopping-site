@@ -119,14 +119,22 @@
       de: ['Einkaufsliste', 'In ShopPing öffnen', 'Nichts passiert? Vielleicht hast du die App noch nicht – ', 'hier gibt es ShopPing', ', dann tippe noch einmal auf den Link.', 'In diesem Link fehlt die Liste. Bitte lass ihn dir noch einmal schicken.'],
       fr: ['Liste de courses', 'Ouvrir dans ShopPing', 'Rien ne se passe ? Vous n’avez peut-être pas encore l’app : ', 'téléchargez ShopPing ici', ', puis touchez à nouveau le lien.', 'Ce lien ne contient pas la liste. Demandez qu’on vous le renvoie.'],
       ru: ['Список покупок', 'Открыть в ShopPing', 'Ничего не происходит? Возможно, у вас ещё нет приложения — ', 'скачайте ShopPing здесь', ' и нажмите на ссылку ещё раз.', 'В этой ссылке нет списка. Попросите прислать её ещё раз.'],
-      pt: ['Lista de compras', 'Abrir no ShopPing', 'Nada acontece? Talvez você ainda não tenha o app — ', 'baixe o ShopPing aqui', ' e toque no link de novo.', 'Este link está sem a lista. Peça para enviarem de novo.']
+      pt: ['Lista de compras', 'Abrir no ShopPing', 'Nada acontece? Talvez você ainda não tenha o app — ', 'baixe o ShopPing aqui', ' e toque no link de novo.', 'Este link está sem a lista. Peça para enviarem de novo.'],
+      it: ['Lista della spesa', 'Apri in ShopPing', 'Non succede niente? Forse non hai ancora l’app: ', 'scarica ShopPing qui', ' e poi tocca di nuovo il link.', 'In questo link manca la lista. Chiedi di rimandartelo.'],
+      tr: ['Alışveriş listesi', 'ShopPing’de aç', 'Bir şey olmadı mı? Uygulama henüz sende olmayabilir: ', 'ShopPing’i buradan indir', ', sonra bağlantıya tekrar dokun.', 'Bu bağlantıda liste yok. Bağlantının yeniden gönderilmesini iste.'],
+      pl: ['Lista zakupów', 'Otwórz w ShopPing', 'Nic się nie dzieje? Może nie masz jeszcze aplikacji — ', 'pobierz ShopPing tutaj', ', a potem stuknij link jeszcze raz.', 'W tym linku brakuje listy. Poproś o ponowne wysłanie.'],
+      'zh-Hant': ['購物清單', '在 ShopPing 中開啟', '沒有反應？你可能還沒安裝這個 App：', '在這裡下載 ShopPing', '，然後再點一次連結。', '這個連結裡沒有清單。請對方再傳一次。']
     };
+    var DIR = { 'zh-Hant': 'zh-hant' };
     var prefs = navigator.languages || [navigator.language || 'en'];
     var lang = null;
     for (var i = 0; i < prefs.length && !lang; i++) {
-      var code = String(prefs[i]).slice(0, 2).toLowerCase();
+      var tag = String(prefs[i]).toLowerCase();
+      var code = tag.slice(0, 2);
       if (code === 'en') break;
-      if (T[code]) lang = code;
+      // Chinese: only Traditional (Hong Kong, Macao, Taiwan); Simplified stays in English.
+      if (code === 'zh') { if (/^zh-(hant|hk|mo|tw)\b/.test(tag)) lang = 'zh-Hant'; else break; }
+      else if (T[code]) lang = code;
     }
     window.LIST_MISSING = 'This link is missing its list. Ask for it to be sent again.';
     if (!lang) return;
@@ -137,7 +145,7 @@
     document.getElementById('open').textContent = t[1];
     var hint = document.getElementById('hint');
     var link = hint.querySelector('a');
-    link.href = 'https://shopping.nghive.app/' + lang + '/';
+    link.href = 'https://shopping.nghive.app/' + (DIR[lang] || lang) + '/';
     link.textContent = t[3];
     hint.textContent = t[2];
     hint.appendChild(link);

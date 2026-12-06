@@ -33,19 +33,26 @@
       de: ['Seite nicht gefunden', 'Diese Wabe ist leer', 'Die Seite, die du suchst, gibt es nicht.', 'Zurück zu ' + APP],
       fr: ['Page introuvable', 'Cette alvéole est vide', 'La page que vous cherchez n’existe pas.', 'Retour à ' + APP],
       ru: ['Страница не найдена', 'Эта ячейка пуста', 'Такой страницы нет.', 'На сайт ' + APP],
-      pt: ['Página não encontrada', 'Este alvéolo está vazio', 'A página que você procura não existe.', 'Voltar para ' + APP]
+      pt: ['Página não encontrada', 'Este alvéolo está vazio', 'A página que você procura não existe.', 'Voltar para ' + APP],
+      it: ['Pagina non trovata', 'Questa celletta è vuota', 'La pagina che cerchi non esiste.', 'Torna a ' + APP],
+      tr: ['Sayfa bulunamadı', 'Bu petek gözü boş', 'Aradığın sayfa yok.', APP + ' ana sayfasına dön'],
+      pl: ['Nie znaleziono strony', 'Ta komórka plastra jest pusta', 'Strona, której szukasz, nie istnieje.', 'Wróć do ' + APP],
+      'zh-Hant': ['找不到頁面', '這個蜂巢格是空的', '你要找的頁面不存在。', '返回 ' + APP]
     };
+    var DIR = { 'zh-Hant': 'zh-hant' };
     var lang = null;
-    var m = /^\/(es|de|fr|ru|pt)(\/|$)/.exec(location.pathname);
-    if (m && FOLDERS) lang = m[1];
+    var m = /^\/(es|de|fr|ru|pt|it|tr|pl|zh-hant)(\/|$)/.exec(location.pathname);
+    if (m && FOLDERS) lang = m[1] === 'zh-hant' ? 'zh-Hant' : m[1];
     if (!lang) {
       try { lang = localStorage.getItem('site.lang'); } catch (e) {}
     }
     if (!lang) {
       var prefs = navigator.languages || [navigator.language || 'en'];
       for (var i = 0; i < prefs.length && !lang; i++) {
-        var code = String(prefs[i]).slice(0, 2).toLowerCase();
-        if (code === 'en' || T[code]) lang = code;
+        var tag = String(prefs[i]).toLowerCase();
+        var code = tag.slice(0, 2);
+        if (code === 'zh') { if (/^zh-(hant|hk|mo|tw)\b/.test(tag)) lang = 'zh-Hant'; }
+        else if (code === 'en' || T[code]) lang = code;
       }
     }
     var t = T[lang];
@@ -56,7 +63,7 @@
     document.getElementById('nf-text').textContent = t[2];
     var back = document.getElementById('nf-back');
     back.textContent = t[3];
-    if (FOLDERS) back.href = '/' + lang + '/';
+    if (FOLDERS) back.href = '/' + (DIR[lang] || lang) + '/';
   })();
 </script>
 </body>

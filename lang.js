@@ -5,7 +5,7 @@
 (function () {
   // language (as in the picker's lang attribute) -> its folder
   var folders = { en: '', es: 'es', de: 'de', fr: 'fr', ru: 'ru', pt: 'pt',
-                  it: 'it', tr: 'tr', pl: 'pl', 'zh-Hant': 'zh-hant' };
+                  it: 'it', tr: 'tr', pl: 'pl' };
   var key = 'site.lang';
 
   var links = document.querySelectorAll('.lang-pick a[lang]');
@@ -29,13 +29,8 @@
   var root = document.documentElement;
   if (root.lang !== 'en' || !root.hasAttribute('data-home')) return;
 
-  // Chinese: only Traditional (Hong Kong, Macao, Taiwan); Simplified stays in English.
   function fromBrowser(tag) {
-    var t = String(tag).toLowerCase();
-    if (t.slice(0, 2) === 'zh') {
-      return /^zh-(hant|hk|mo|tw)\b/.test(t) ? 'zh-Hant' : null;
-    }
-    var code = t.slice(0, 2);
+    var code = String(tag).toLowerCase().slice(0, 2);
     return folders.hasOwnProperty(code) ? code : null;
   }
 
